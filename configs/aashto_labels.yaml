@@ -1,0 +1,37 @@
+# RDD2022 CRDDC challenge classes mapped to AASHTO / FHWA LTPP DIM (asphalt)
+# Severity levels are not predicted by this model.
+#
+# Flat YOLO exports often include class id 4 = Repair; preparation drops it.
+
+classes:
+  - id: 0
+    rdd_code: D00
+    aashto_name: Longitudinal cracking
+    description: >-
+      Cracks predominantly parallel to the pavement centerline
+      (AASHTO DIM asphalt longitudinal cracking).
+  - id: 1
+    rdd_code: D10
+    aashto_name: Transverse cracking
+    description: >-
+      Cracks predominantly perpendicular to the pavement centerline
+      (AASHTO DIM asphalt transverse cracking).
+  - id: 2
+    rdd_code: D20
+    aashto_name: Fatigue (alligator) cracking
+    description: >-
+      Interconnected cracking resembling alligator skin / chicken wire
+      (AASHTO DIM asphalt fatigue cracking).
+  - id: 3
+    rdd_code: D40
+    aashto_name: Potholes
+    description: >-
+      Bowl-shaped holes of various sizes in the pavement surface
+      (AASHTO DIM asphalt potholes).
+
+# Only these RDD labels are kept during dataset preparation.
+keep_rdd_codes:
+  - D00
+  - D10
+  - D20
+  - D40

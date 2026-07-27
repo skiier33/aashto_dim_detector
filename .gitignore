@@ -1,0 +1,38 @@
+# Datasets and model artifacts (keep folder placeholders)
+data/RDD2022/**
+!data/RDD2022/.gitkeep
+data/yolo/**
+!data/yolo/.gitkeep
+models/**
+!models/.gitkeep
+runs/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Streamlit / logs
+.streamlit/secrets.toml
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

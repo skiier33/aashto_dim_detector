@@ -1,0 +1,4 @@
+# Place your RDD2022 export here.
+# Supported layout (this project):
+#   RDD_SPLIT/train|val|test/{images,labels}/ with country in filenames
+#   e.g. United_States_000123.jpg

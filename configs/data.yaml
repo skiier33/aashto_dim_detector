@@ -1,0 +1,8 @@
+path: C:\Users\AlexKruglick\Documents\Projects\aashto_dim_detector\data\yolo
+train: train/images
+val: val/images
+names:
+  0: Longitudinal cracking
+  1: Transverse cracking
+  2: Fatigue (alligator) cracking
+  3: Potholes
