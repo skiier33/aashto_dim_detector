@@ -16,22 +16,56 @@ Models are trained on **RDD2022 `United_States`** images and labeled with **AASH
 
 ## Requirements
 
-- Python 3.11+ recommended
-- GPU (CUDA) strongly preferred for training; CPU works for small experiments
+- Python **3.11 or 3.12** (CUDA PyTorch wheels are not available for 3.14 yet)
+- NVIDIA GPU + driver (CUDA strongly preferred for training; CPU works for small experiments)
 - Your existing **RDD2022** download
 
 ## Setup
 
-```bash
-cd aashto_dim_detector
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-# source .venv/bin/activate
+### 1) Create a venv (Python 3.12 on Windows)
 
+```powershell
+cd aashto_dim_detector
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+```
+
+Git Bash on Windows — use `source` to activate:
+
+```bash
+source .venv/Scripts/activate
+```
+
+macOS/Linux (Python 3.11+):
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+### 2) Install PyTorch (pick one)
+
+**GPU (recommended)** — install CUDA PyTorch *before* other dependencies:
+
+```powershell
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
 pip install -r requirements.txt
 ```
+
+Verify GPU:
+
+```powershell
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+**CPU only** (slower training):
+
+```powershell
+pip install torch torchvision
+pip install -r requirements.txt
+```
+
+> Plain `pip install -r requirements.txt` without installing PyTorch first may pull a CPU-only build from PyPI.
 
 ### Your RDD2022 data layout
 
@@ -50,12 +84,14 @@ Official VOC country-folder exports are still supported if present.
 
 ## Learning path (United_States first)
 
+Activate the venv first (`.venv\Scripts\activate` on Windows).
+
 ```bash
 # 1) Filter United_States from RDD_SPLIT into data/yolo
 python scripts/prepare_data.py --countries United_States
 
-# 2) Train YOLOv8n
-python scripts/train.py --epochs 50
+# 2) Train YOLOv8n (GPU — ~45–60 min for 50 epochs on a 6 GB laptop GPU)
+python scripts/train.py --epochs 50 --device 0 --batch 8
 
 # 3) Evaluate on the held-out val split
 python scripts/evaluate.py
@@ -70,8 +106,11 @@ Useful options:
 # Explicit data root
 python scripts/prepare_data.py --data-root "C:\Users\AlexKruglick\Documents\Projects\aashto_dim_detector\data\RDD2022" --countries United_States
 
-# Train on CPU
+# Train on CPU (much slower — use fewer epochs for a first test)
 python scripts/train.py --epochs 20 --device cpu --batch 4
+
+# GPU with auto batch size (if you have headroom above 8)
+python scripts/train.py --epochs 50 --device 0 --batch -1
 
 # Evaluate a specific checkpoint
 python scripts/evaluate.py --weights runs/detect/aashto_dim_us/weights/best.pt

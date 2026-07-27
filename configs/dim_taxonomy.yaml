@@ -1,0 +1,93 @@
+asphalt:
+
+  fatigue_cracking:
+    display_name: "Fatigue Cracking"
+    id: APC-1
+    category: cracking
+    severity_supported: true
+
+  block_cracking:
+    display_name: "Block Cracking"
+    id: APC-2
+    category: cracking
+    severity_supported: true
+
+  edge_cracking:
+    display_name: "Edge Cracking"
+    id: APC-3
+    category: cracking
+    severity_supported: true
+
+  
+
+  longitudinal_cracking:
+    display_name: "Longitudinal Cracking"
+    id: APC-4
+    category: cracking
+    severity_supported: true
+
+  reflection_cracking:
+    display_name: "Reflection Cracking"
+    id: APC-5
+    category: cracking
+    severity_supported: true
+
+  transverse_cracking:
+    display_name: "Transverse Cracking"
+    id: APC-6
+    category: cracking
+    severity_supported: true
+
+  patch:
+    display_name: "Patch"
+    id: APC-7
+    category: patching_and_potholes
+    severity_supported: true
+
+  pothole:
+    display_name: "Pothole"
+    id: APC-8
+    category: patching_and_potholes
+    severity_supported: true
+
+  rutting:
+    display_name: "Rutting"
+    id: APC-9
+    category: surface_deformation
+    severity_supported: false
+
+  shoving:
+    display_name: "Shoving"
+    id: APC-10
+    category: surface_deformation
+    severity_supported: false
+
+  bleeding:
+    display_name: "Bleeding"
+    id: APC-11
+    category: surface_defects
+    severity_supported: false
+
+  polished_aggregate:
+    display_name: "Polished Aggregate"
+    id: APC-12
+    category: surface_defects
+    severity_supported: false
+
+  raveling:
+    display_name: "Raveling"
+    id: APC-13
+    category: surface_defects
+    severity_supported: false
+
+  lane_to_shoulder_dropoff:
+    display_name: "Lane to Shoulder Dropoff"
+    id: APC-14
+    category: miscellaneous_distresses
+    severity_supported: false
+
+  water_bleeding_and_pumping:
+    display_name: "Water Bleeding and Pumping"
+    id: APC-15
+    category: miscellaneous_distresses
+    severity_supported: false
